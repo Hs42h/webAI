@@ -2,87 +2,190 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Random Site Zone - Cartoon Neon Edition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random Site Zone — Neon Arcade Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Fredoka:wght@700&family=Luckiest+Guy&family=Rubik+Bubbles&display=swap" rel="stylesheet">
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: 'Comic Neue', 'Comic Sans MS', cursive, sans-serif;
+      font-family: 'Comic Neue', 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
       background-color: #FFFF00;
       color: #000000;
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 16px;
+      transition: background-color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    h1, h2, .nav-pill, .action-link {
+      font-family: 'Bangers', 'Luckiest Guy', 'Comic Neue', 'Comic Sans MS', cursive, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 0;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
-      box-sizing: border-box;
-      transition: background-color 0.35s ease;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-pill, .action-link {
+      display: inline-block;
+      background: #00FFFF;
+      color: #000000;
+      border: 4px solid #000000;
+      box-shadow: 6px 6px 0px #000000;
+      border-radius: 14px;
+      padding: 10px 16px;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.2s ease,
+                  border-radius 0.25s ease,
+                  font-family 0.15s ease;
     }
 
     .card {
       background: #FFFFFF;
       border: 6px solid #000000;
-      box-shadow: 12px 12px 0px #000000;
-      border-radius: 26px;
-      max-width: 680px;
-      width: 100%;
-      padding: 40px 32px;
+      box-shadow: 10px 10px 0px #000000;
+      border-radius: 24px;
+      padding: 36px 28px;
       text-align: center;
+      margin-bottom: 28px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.2s ease,
+                  border-radius 0.25s ease;
     }
 
-    h1 {
-      font-family: 'Bangers', cursive;
-      font-size: 3rem;
-      letter-spacing: 2px;
-      margin: 0 0 16px 0;
+    .card h1 {
+      font-size: 2.75rem;
       color: #FF00FF;
       text-shadow: 2px 2px 0px #000000;
+      margin-bottom: 14px;
     }
 
-    p {
-      font-size: 1.25rem;
-      margin: 0 0 28px 0;
+    .card p {
+      font-size: 1.18rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
     }
 
-    .link-list {
-      display: flex;
-      flex-wrap: wrap;
+    .card img.banner {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border: 4px solid #000000;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
-      justify-content: center;
     }
 
-    .site-link {
+    @media (max-width: 720px) {
+      .link-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .action-link.yellow {
+      background: #FFFF00;
+    }
+
+    .action-link.green {
+      background: #00FF00;
+    }
+
+    .hover-word {
       display: inline-block;
-      background: #00FFFF;
-      color: #000000;
-      font-weight: 700;
-      font-size: 1.15rem;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      text-decoration-thickness: 3px;
-      padding: 14px 22px;
+      white-space: nowrap;
+    }
+
+    .hover-letter {
+      display: inline-block;
+      padding: 0 1px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.16s ease,
+                  border-radius 0.2s ease,
+                  color 0.16s ease,
+                  font-family 0.15s ease;
+    }
+
+    .footer-box {
+      background: #FFFFFF;
       border: 4px solid #000000;
       box-shadow: 6px 6px 0px #000000;
-      border-radius: 14px;
-      transition: transform 0.16s ease, background-color 0.16s ease;
-    }
-
-    .site-link:hover {
-      background: #00FF00;
-      transform: scale(1.06) rotate(-2deg);
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>RANDOM SITE UNLOCKED!</h1>
-    <p>You landed on the custom random site page! Pick a clear link below to jump somewhere else:</p>
-    <div class="link-list">
-      <a class="site-link" href="index.html">🔗 Back to Main Page (index.html)</a>
-      <a class="site-link" href="https://u2l.ai/6Otztc" target="_blank" rel="noopener noreferrer">🔗 Open Link: u2l.ai/6Otztc</a>
-      <a class="site-link" href="https://www.linkedin.com/search/results/all/?keywords=Carl%20Gustav%20P%C3%A4rn" target="_blank" rel="noopener noreferrer">🔗 LinkedIn: Carl Gustav Pärn</a>
-    </div>
+  <div class="container">
+    <header class="top-bar">
+      <div class="nav-group">
+        <a class="nav-pill" href="index.html">🔗 Back to index.html</a>
+        <a class="nav-pill" href="https://u2l.ai/6Otztc" target="_blank" rel="noopener noreferrer">🔗 Link: u2l.ai/6Otztc</a>
+        <a class="nav-pill" href="https://www.linkedin.com/search/results/all/?keywords=Carl%20Gustav%20P%C3%A4rn" target="_blank" rel="noopener noreferrer">🔗 LinkedIn Search</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="card">
+        <img class="banner" src="https://picsum.photos/seed/random-page-banner/900/340" alt="Random Site Banner">
+        <h1>Random Site Zone</h1>
+        <p>This secondary page completes the multi-page site structure. Choose a clearly labeled link below to navigate back or open external destinations.</p>
+        <div class="link-grid">
+          <a class="action-link yellow" href="index.html">🔗 Home (index.html)</a>
+          <a class="action-link green" href="https://u2l.ai/6Otztc" target="_blank" rel="noopener noreferrer">🔗 Open u2l.ai/6Otztc</a>
+          <a class="action-link" href="https://www.linkedin.com/search/results/all/?keywords=Carl%20Gustav%20P%C3%A4rn" target="_blank" rel="noopener noreferrer">🔗 Carl Gustav Pärn</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer-box">
+      <span>Random Site Zone — Multipage Companion</span>
+      <a class="nav-pill" href="index.html">🔗 Return to Home</a>
+    </footer>
   </div>
+
+  <script src="scripts/neon-effects.js"></script>
 </body>
 </html>
